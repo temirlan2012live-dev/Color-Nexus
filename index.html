@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Color Nexus</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="favicon" sizes="477x428" href="favicon.png">
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Color Nexus</h1>
+        <div class="sub">Соединяй пары станций без пересечений. Проходи уровни, получай монеты, покупай темы.</div>
+      </div>
+
+      <div class="topRight">
+        <div class="coinBox" title="Баланс">
+          🪙 <b id="coin">0</b>
+        </div>
+        <button id="btnMenu">Меню</button>
+      </div>
+    </div>
+
+    <div class="bar">
+      <button id="btnPrev">◀</button>
+      <div class="hud" id="hud">—</div>
+      <button id="btnNext">▶</button>
+
+      <div class="spacer"></div>
+
+      <button id="btnReset" title="Сбросить текущий уровень">Сброс</button>
+      <button id="btnHardReset" class="danger" title="Стереть прогресс и монеты">Полный сброс</button>
+    </div>
+
+    <canvas id="cv" width="720" height="720"></canvas>
+
+    <div class="hint">
+      Управление: ЛКМ — тянуть линию. <span class="kbd">Backspace</span> — отмена активной линии.
+      ПКМ — стереть линию по цвету (на клетке/станции).
+    </div>
+  </div>
+   
+  <!-- MENU -->
+  <div id="overlay" class="overlay hidden">
+    <div class="modal">
+      <div class="modalHead">
+        <div class="modalTitle">Меню</div>
+        <button id="btnCloseMenu">✕</button>
+      </div>
+    
+      <div class="tabs">
+        <button class="tab active" data-tab="progress">Прогресс</button>
+        <button class="tab" data-tab="shop">Магазин</button>
+      </div>
+
+      <div id="tabProgress" class="tabPage">
+        <div class="row">
+          <div class="card">
+            <div class="cardTitle">Уровни</div>
+            <div class="cardText" id="progressText">—</div>
+          </div>
+          <div class="card">
+            <div class="cardTitle">Баланс</div>
+            <div class="cardText">🪙 <b id="coin2">0</b></div>
+          </div>
+        </div>
+
+        <div class="levels">
+          <div class="levelsTitle">Выбор уровня</div>
+          <div id="levelGrid" class="levelGrid"></div>
+        </div>
+      </div>
+
+      <div id="tabShop" class="tabPage hidden">
+        <div class="shopTop">
+          <div class="shopBalance">Баланс: 🪙 <b id="coin3">0</b></div>
+          <div class="shopHint">Покупки сохраняются. Тема влияет на фон/сетку.</div>
+        </div>
+        <div id="shopList" class="shopList"></div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
